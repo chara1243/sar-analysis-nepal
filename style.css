@@ -1,0 +1,17 @@
+:root { color-scheme: light dark; --bg:#eef1f2; --ink:#14232b; --panel:#fff; --line:#c5ced3; --accent:#1d5f8a; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#10202a; --ink:#e3ecef; --panel:#172c38; --line:#35505f; --accent:#7cc4ea; }
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "IBM Plex Sans", system-ui, sans-serif; }
+header, main, footer { max-width:960px; margin:0 auto; padding:24px 20px; }
+h1 { font-size:clamp(1.7rem, 5vw, 2.8rem); line-height:1.15; margin:0 0 8px; }
+a { color:var(--accent); }
+.ramp { height:14px; background:linear-gradient(90deg,#2166ac,#f7f7f7,#b2182b); }
+.ramp-labels { display:flex; justify-content:space-between; margin:4px 0; font-size:.85rem; }
+nav, .actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
+button, .actions a { font:inherit; padding:8px 14px; border:1px solid var(--accent); background:transparent; color:var(--accent); cursor:pointer; text-decoration:none; }
+button[aria-pressed="true"] { background:var(--accent); color:var(--bg); }
+button:focus-visible, a:focus-visible, pre:focus-visible { outline:3px solid #e0a100; outline-offset:2px; }
+pre { background:var(--panel); border:1px solid var(--line); padding:16px; max-height:65vh; overflow:auto; font:13px/1.5 "IBM Plex Mono", monospace; }
+footer { border-top:1px solid var(--line); font-size:.9rem; }
