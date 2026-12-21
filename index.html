@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kathmandu SAR Analysis, 2019–2025</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Kathmandu through radar, 2019–2025</h1>
+  <p>Sentinel-1 analysis of Kathmandu Metropolitan City in Google Earth Engine.</p>
+  <div class="ramp" role="img" aria-label="Change scale: blue is lower backscatter, red is higher"></div>
+  <p class="ramp-labels"><span>Lower backscatter</span><span>Higher</span></p>
+</header>
+<main>
+  <nav aria-label="Choose a script">
+    <button data-file="scripts/KTM_S1_explorer_app.js" aria-pressed="true">Explorer app</button>
+    <button data-file="scripts/KTM_S1_analysis_2019_2025.js" aria-pressed="false">Analysis script</button>
+  </nav>
+  <div class="actions">
+    <button id="copy">Copy code</button>
+    <a id="download" download>Download file</a>
+    <span id="status" role="status"></span>
+  </div>
+  <pre tabindex="0"><code id="code">Loading code…</code></pre>
+  <h2>Run it</h2>
+  <ol>
+    <li>Open the <a href="https://code.earthengine.google.com/">Earth Engine Code Editor</a> and create a new script.</li>
+    <li>Paste the code. Set the boundary asset path to one you can read.</li>
+    <li>Click Run. Start any exports from the Tasks tab.</li>
+  </ol>
+</main>
+<footer>© 2026 Charan Bhattarai. <a href="https://github.com/chara1243/ktm-sar-analysis">Source on GitHub</a></footer>
+<script src="script.js"></script>
+</body>
+</html>
