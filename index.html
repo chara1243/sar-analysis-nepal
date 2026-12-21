@@ -4,35 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kathmandu SAR Analysis, 2019–2025</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>Kathmandu through radar, 2019–2025</h1>
-  <p>Sentinel-1 analysis of Kathmandu Metropolitan City in Google Earth Engine.</p>
-  <div class="ramp" role="img" aria-label="Change scale: blue is lower backscatter, red is higher"></div>
-  <p class="ramp-labels"><span>Lower backscatter</span><span>Higher</span></p>
-</header>
-<main>
-  <nav aria-label="Choose a script">
-    <button data-file="scripts/KTM_S1_explorer_app.js" aria-pressed="true">Explorer app</button>
-    <button data-file="scripts/KTM_S1_analysis_2019_2025.js" aria-pressed="false">Analysis script</button>
-  </nav>
-  <div class="actions">
-    <button id="copy">Copy code</button>
-    <a id="download" download>Download file</a>
-    <span id="status" role="status"></span>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Kathmandu, seen by <span>radar</span></h1>
+      <p>Seven years of Sentinel-1 observations, 2019–2025, analysed in Google Earth Engine.</p>
+      <a class="btn solid" href="#code-section">Get the code</a>
+    </div>
+    <svg viewBox="0 0 400 320" role="img" aria-label="Illustration of a satellite scanning a valley with radar">
+      <g class="stars" fill="#fff"><circle cx="40" cy="40" r="2"/><circle cx="130" cy="22" r="1.5"/><circle cx="230" cy="60" r="1.5"/><circle cx="370" cy="130" r="2"/><circle cx="60" cy="130" r="1.5"/></g>
+      <path class="beam" d="M305 72 L70 270 L260 270 Z" fill="#35e0d0" opacity=".18"/>
+      <g transform="translate(310 62) rotate(35)">
+        <rect x="-14" y="-12" width="28" height="24" rx="4" fill="#ffd166"/>
+        <rect x="-58" y="-8" width="40" height="16" fill="#4d7cff"/>
+        <rect x="18" y="-8" width="40" height="16" fill="#4d7cff"/>
+      </g>
+      <path d="M0 250 L60 180 L105 232 L160 262 L250 262 L310 205 L345 235 L400 170 V320 H0Z" fill="#3a2f7a"/>
+      <path d="M0 285 L70 250 L150 275 L240 268 L320 288 L400 255 V320 H0Z" fill="#1b9e8a"/>
+      <path d="M135 320 C170 295 215 300 205 272" fill="none" stroke="#35e0d0" stroke-width="5"/>
+      <g fill="#ffd166"><rect x="160" y="262" width="9" height="12"/><rect x="174" y="255" width="9" height="19"/><rect x="220" y="262" width="11" height="13"/><rect x="237" y="257" width="8" height="18"/></g>
+    </svg>
   </div>
-  <pre tabindex="0"><code id="code">Loading code…</code></pre>
-  <h2>Run it</h2>
-  <ol>
-    <li>Open the <a href="https://code.earthengine.google.com/">Earth Engine Code Editor</a> and create a new script.</li>
-    <li>Paste the code. Set the boundary asset path to one you can read.</li>
-    <li>Click Run. Start any exports from the Tasks tab.</li>
-  </ol>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>What the analysis covers</h2>
+    <div class="cards">
+      <article style="--c:#4d7cff"><h3>Annual images</h3><p>VV, VH and VV−VH composites for every year.</p></article>
+      <article style="--c:#e5484d"><h3>Change and trend</h3><p>Difference from 2019 and a seven-year VV trend.</p></article>
+      <article style="--c:#0fa897"><h3>Water screening</h3><p>Candidate monsoon water, including a September 2024 check.</p></article>
+      <article style="--c:#e09a00"><h3>Explorer app</h3><p>Legends, swipe comparison, charts and yearly figures.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Processing steps</h2>
+    <ol class="steps">
+      <li>Select one descending orbit</li>
+      <li>Mask edges and reduce speckle</li>
+      <li>Build median composites</li>
+      <li>Measure change and screen water</li>
+    </ol>
+    <div class="ramp" role="img" aria-label="Change scale from lower to higher backscatter"></div>
+    <p class="ramp-labels"><span>Lower backscatter</span><span>No change</span><span>Higher</span></p>
+  </section>
+
+  <section id="code-section">
+    <h2>Source code</h2>
+    <div class="viewer">
+      <div class="toolbar">
+        <nav aria-label="Choose a script">
+          <button class="tab" data-file="scripts/KTM_S1_explorer_app.js" aria-pressed="true">Explorer app</button>
+          <button class="tab" data-file="scripts/KTM_S1_analysis_2019_2025.js" aria-pressed="false">Analysis script</button>
+        </nav>
+        <button id="copy" class="btn solid">Copy code</button>
+      </div>
+      <pre tabindex="0"><code id="code">Loading code…</code></pre>
+      <p id="status" role="status"></p>
+    </div>
+    <p>Paste into the <a href="https://code.earthengine.google.com/">Earth Engine Code Editor</a>, set a boundary asset you can read, and click Run.</p>
+  </section>
 </main>
-<footer>© 2026 Charan Bhattarai. <a href="https://github.com/chara1243/ktm-sar-analysis">Source on GitHub</a></footer>
+
+<footer class="wrap">© 2026 Charan Bhattarai · <a href="https://github.com/chara1243/ktm-sar-analysis">GitHub repository</a> · Flood layers are unverified candidates.</footer>
 <script src="script.js"></script>
 </body>
 </html>
